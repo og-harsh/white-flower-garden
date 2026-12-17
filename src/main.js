@@ -49,9 +49,9 @@ composer.addPass(new RenderPass(scene, camera));
 
 const bloomPass = new UnrealBloomPass(
   new THREE.Vector2(window.innerWidth, window.innerHeight),
-  0.62, // Dreamy moonlit glow
-  0.72,
-  0.68
+  0.55, // Soft glow (fireflies & moon ke liye)
+  0.65,
+  0.85  // Pehle 0.68 tha — ab sirf bright fireflies glow karengi, flowers nahi
 );
 composer.addPass(bloomPass);
 
@@ -576,7 +576,7 @@ function createWhiteFlowerAtlas() {
 }
 
 // ==========================================
-// 6. 4,400 LUMINOUS 3D WHITE FLOWERS
+// 6. 4,400 SOFT MOONLIT 3D WHITE FLOWERS
 // ==========================================
 function createWhiteFlowers() {
   const p1 = new THREE.PlaneGeometry(1.05, 1.3);
@@ -711,14 +711,14 @@ function createWhiteFlowers() {
         vec4 tex = texture2D(uAtlas, atlasUv);
         if (tex.a < 0.25) discard;
 
-        vec3 dayCol = tex.rgb * vec3(1.03, 0.94, 0.85);
+        vec3 dayCol = tex.rgb * vec3(0.95, 0.87, 0.79);
 
-        // Luminous pearl-white moonlight sheen with soft breathing pulse
-        float pulse = 0.92 + 0.10 * sin(uTime * 1.5 + vDelay * 14.0);
+        // Soft, natural moonlit white petals (no harsh brightness)
+        float pulse = 0.95 + 0.05 * sin(uTime * 1.5 + vDelay * 14.0);
         float petalMask = smoothstep(0.32, 0.68, vHeight) * smoothstep(0.50, 0.94, tex.r);
 
-        vec3 nightStem = tex.rgb * vec3(0.32, 0.44, 0.52);
-        vec3 moonPearl = tex.rgb * vec3(1.12, 1.18, 1.30) * pulse;
+        vec3 nightStem = tex.rgb * vec3(0.18, 0.27, 0.34);
+        vec3 moonPearl = tex.rgb * vec3(0.55, 0.61, 0.72) * pulse;
         vec3 nightCol = mix(nightStem, moonPearl, petalMask);
 
         vec3 col = mix(dayCol, nightCol, uNight);
@@ -1032,7 +1032,7 @@ function createDriftingPetals() {
         if (mask < 0.05) discard;
 
         vec3 dayCol = vec3(1.0, 0.95, 0.90);
-        vec3 nightCol = vec3(1.05, 1.12, 1.25);
+        vec3 nightCol = vec3(0.65, 0.72, 0.82);
         vec3 col = mix(dayCol, nightCol, uNight);
 
         gl_FragColor = vec4(col, mask * vAlpha * 0.78);
